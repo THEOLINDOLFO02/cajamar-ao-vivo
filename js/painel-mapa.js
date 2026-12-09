@@ -522,7 +522,7 @@
       }
     };
     document.addEventListener("fullscreenchange", function () {
-      if ($("btnFull")) $("btnFull").textContent = document.fullscreenElement ? "⛶ Sair tela cheia" : "⛶ Tela cheia";
+      if ($("btnFull")) $("btnFull").textContent = document.fullscreenElement ? "Sair da tela cheia" : "Tela cheia";
       if (map) setTimeout(function () { map.invalidateSize(); }, 200);
     });
   }
@@ -543,9 +543,9 @@
           if (!j || j.type !== "FeatureCollection" || !Array.isArray(j.features)) throw new Error("Use um arquivo GeoJSON FeatureCollection válido.");
           localStorage.setItem("cajamar:areas_risco_custom:v1", JSON.stringify(j));
           desenharAreasRiscoNoMapa();
-          if ($("rmsg")) $("rmsg").textContent = "✅ " + j.features.length + " polígono(s) de área de risco importado(s) e desenhado(s) no mapa.";
+          if ($("rmsg")) $("rmsg").textContent = "" + j.features.length + " polígono(s) de área de risco importado(s) e desenhado(s) no mapa.";
         } catch (e) {
-          if ($("rmsg")) $("rmsg").textContent = "❌ Erro ao importar GeoJSON: " + (e && e.message ? e.message : "formato inválido");
+          if ($("rmsg")) $("rmsg").textContent = "Erro ao importar GeoJSON: " + (e && e.message ? e.message : "formato inválido");
         }
       };
       rd.readAsText(f);

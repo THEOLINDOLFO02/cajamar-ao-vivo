@@ -941,3 +941,23 @@ body.pagina-extremos main {
 #mapaCard .rc input[type=range]{accent-color:var(--acc)}
 @media (max-width:560px){#mapa{height:clamp(400px,68vh,600px)}.leaflet-container .leaflet-bar a{width:42px!important;height:42px!important;line-height:42px!important}}
 #mapaCard:fullscreen #mapa{border-radius:var(--r)}
+
+/* ---------- Acabamento sóbrio: abas, navegação e seletor de modos ---------- */
+.atalhos.abas{gap:0;padding-block:0;border-bottom:1px solid var(--line)}
+.atalhos.abas a{min-height:46px;padding:0 16px;border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:var(--mut);font-weight:600;box-shadow:none}
+.atalhos.abas a:hover{color:var(--fg);background:var(--acc-soft);border-color:transparent}
+.atalhos.abas a.ativa,.atalhos.abas a.na-secao{background:transparent;color:var(--fg);border-bottom-color:var(--laranja);box-shadow:none}
+.nav-bar a,.nav-bar.nav-js .nav-grupo-btn{border-radius:var(--r-sm)}
+#mapaCard .card-ferramentas{display:flex;flex-wrap:wrap;gap:8px}
+#mapaCard .card-ferramentas .btn{border-color:var(--line-strong);background:transparent;font-weight:550}
+.modos-mapa{display:flex;flex-wrap:wrap;gap:10px 22px;margin-bottom:12px;align-items:flex-end}
+.modos-grupo{display:flex;flex-direction:column;gap:5px;min-width:0;max-width:100%}
+.modos-rotulo{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding-left:2px}
+.modos-mapa .barra-modos-mapa{margin:0;padding:3px;gap:2px;background:var(--bg);border:1px solid var(--line-strong);border-radius:var(--r);overflow-x:auto;flex-wrap:nowrap}
+.modos-mapa .barra-modos-mapa .btn{border:0;border-radius:var(--r-sm);background:transparent;min-height:38px;white-space:nowrap}
+.modos-mapa .barra-modos-mapa .btn:hover{background:var(--acc-soft)}
+.modos-mapa .barra-modos-mapa .btn.ativo-modo{background:var(--acc);color:var(--on-acc);box-shadow:none}
+#mapaCard #rmsg{padding:8px 12px;border-left:3px solid var(--laranja);background:var(--bg);border-radius:0 var(--r-sm) var(--r-sm) 0}
+#mapaCard .rc{border-radius:var(--r)}
+#mapa,#mapaVentoSat,#mapaFogo{box-shadow:none}
+@media (max-width:560px){.modos-mapa{gap:10px}.modos-grupo{width:100%}}
