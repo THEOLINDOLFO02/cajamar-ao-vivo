@@ -898,3 +898,32 @@ body.pagina-extremos main {
 .rec-tom-roxo { border-top-color: #7c3aed; border-left-color: #7c3aed; }
 .rec-tom-roxo .rec-top1-valor { color: #7c3aed; }
 .rec-tom-roxo .rec-barra i { background: linear-gradient(90deg, #a78bfa, #7c3aed); }
+
+/* ---------- Mapas: visual refinado (Leaflet) ---------- */
+#mapaCard .barra-modos-mapa{flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:4px;margin-bottom:12px;background:var(--bg);border:1px solid var(--line);border-radius:14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#mapaCard .barra-modos-mapa .btn{border-color:transparent;background:transparent;white-space:nowrap}
+#mapaCard .barra-modos-mapa .btn:hover{background:var(--acc-soft)}
+#mapaCard .barra-modos-mapa .btn.ativo-modo{background:var(--acc);color:var(--on-acc);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+#mapa,#mapaVentoSat,#mapaFogo{border:1px solid var(--line-strong);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px rgba(255,255,255,.04),0 6px 20px rgba(0,0,0,.14);background:var(--bg);overflow:hidden}
+#mapa{height:clamp(420px,72vh,760px)}
+#mapaVentoSat,#mapaFogo{height:clamp(340px,58vh,560px)!important}
+.leaflet-container{font-family:inherit}
+.leaflet-bar{border:none!important;border-radius:12px!important;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.28)!important}
+.leaflet-bar a{background:var(--card)!important;color:var(--fg)!important;border-bottom:1px solid var(--line)!important;width:40px!important;height:40px!important;line-height:40px!important;font-size:20px}
+.leaflet-bar a:hover{background:var(--acc-soft)!important}
+.leaflet-bar a:last-child{border-bottom:none!important}
+.leaflet-control-layers{background:var(--card)!important;color:var(--fg)!important;border-radius:12px!important;border:1px solid var(--line)!important;box-shadow:0 2px 10px rgba(0,0,0,.28)!important}
+.leaflet-control-layers-toggle{width:40px!important;height:40px!important}
+.leaflet-control-layers-expanded{padding:10px 14px!important}
+.leaflet-control-layers label{margin:3px 0}
+.leaflet-control-attribution{background:rgba(0,0,0,.55)!important;color:#e8eef5!important;font-size:10px;border-top-left-radius:8px}
+.leaflet-control-attribution a{color:#9db8ff!important}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--card);color:var(--fg);box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.leaflet-popup-content-wrapper{border-radius:14px}
+.leaflet-popup-content{margin:12px 14px;line-height:1.45}
+.leaflet-tooltip{background:var(--card);color:var(--fg);border:1px solid var(--line-strong);border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.3);padding:6px 10px}
+.leaflet-tooltip-top:before{border-top-color:var(--line-strong)}
+#mapaCard .rc{padding:10px 14px;margin-top:12px;background:var(--bg);border:1px solid var(--line);border-radius:14px}
+#mapaCard .rc input[type=range]{accent-color:var(--acc)}
+@media (max-width:560px){#mapa{height:clamp(380px,68vh,600px)}.leaflet-bar a{width:44px!important;height:44px!important;line-height:44px!important}}
+#mapaCard:fullscreen #mapa{border-radius:var(--r)}
