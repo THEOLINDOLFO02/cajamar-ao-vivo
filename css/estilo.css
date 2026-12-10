@@ -961,3 +961,30 @@ body.pagina-extremos main {
 #mapaCard .rc{border-radius:var(--r)}
 #mapa,#mapaVentoSat,#mapaFogo{box-shadow:none}
 @media (max-width:560px){.modos-mapa{gap:10px}.modos-grupo{width:100%}}
+
+/* ---------- Previsão hora a hora ---------- */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ph-controles{display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:space-between;align-items:center;margin-bottom:8px}
+.ph-seg{display:inline-flex;gap:2px;padding:3px;background:var(--bg);border:1px solid var(--line-strong);border-radius:var(--r);max-width:100%;overflow-x:auto;scrollbar-width:none}
+.ph-seg .btn{border:0;background:transparent;border-radius:var(--r-sm);min-height:38px;white-space:nowrap}
+.ph-seg .btn:hover{background:var(--acc-soft)}
+.ph-seg .btn.ativo-modo{background:var(--acc);color:var(--on-acc)}
+.ph-svg{display:block;overflow:visible}
+.ph-grade{stroke:var(--line);stroke-width:1}
+.ph-eixo{fill:var(--mut);font-size:11.5px;font-weight:600}
+.ph-valor{font-size:12px;font-weight:700}
+.ph-agora{stroke:var(--laranja);stroke-width:1.5;stroke-dasharray:3 3}
+.ph-agora-t{fill:var(--laranja-esc);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.ph-seta{fill:var(--ok)}
+.ph-nota{margin:4px 0 0;font-size:.8rem}
+.ph-rolagem{overflow-x:auto}
+.ph-tabela,.ph-comp{width:100%;border-collapse:collapse;font-size:.92rem}
+.ph-tabela th,.ph-tabela td,.ph-comp th,.ph-comp td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+.ph-tabela thead th,.ph-comp thead th{font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);font-weight:700}
+.ph-comp th[scope=row]{font-weight:500}
+.ph-comp .num{text-align:right;font-variant-numeric:tabular-nums}
+.ph-comp td.num{font-weight:700;font-size:1rem}
+.ph-linha-agora{background:var(--acc-soft);font-weight:650}
+#prevComparativo{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+#prevComparativo h3{margin:0 0 8px;font-size:1.02rem}
+.ph-resumo{margin:12px 0 0;padding:12px 14px;background:var(--bg);border-left:3px solid var(--laranja);border-radius:0 var(--r-sm) var(--r-sm) 0;line-height:1.5}

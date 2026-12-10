@@ -194,6 +194,32 @@
 
   <section class="card" id="previsao" data-aba="previsao"><h2>Previsão oficial do INMET</h2><div id="prevInmet" class="mut carregando">Carregando…</div></section>
 
+  <section class="card" id="prevHoraria" data-aba="previsao">
+    <div class="card-head">
+      <h2>Previsão hora a hora em Cajamar</h2>
+      <div class="ph-seg" id="phVistas" role="group" aria-label="Forma de exibição">
+        <button type="button" class="btn small ativo-modo" data-v="grafico" aria-pressed="true">Gráfico</button>
+        <button type="button" class="btn small" data-v="tabela" aria-pressed="false">Tabela</button>
+      </div>
+    </div>
+    <div class="ph-controles">
+      <div class="ph-seg" id="phGrandezas" role="group" aria-label="Grandeza exibida">
+        <button type="button" class="btn small ativo-modo" data-g="temp" aria-pressed="true">Temperatura</button>
+        <button type="button" class="btn small" data-g="chuva" aria-pressed="false">Chuva</button>
+        <button type="button" class="btn small" data-g="vento" aria-pressed="false">Vento</button>
+        <button type="button" class="btn small" data-g="umid" aria-pressed="false">Umidade</button>
+      </div>
+      <div class="ph-seg" id="phDias" role="group" aria-label="Dia">
+        <button type="button" class="btn small ativo-modo" data-d="0" aria-pressed="true">Hoje</button>
+        <button type="button" class="btn small" data-d="1" aria-pressed="false">Amanhã</button>
+      </div>
+    </div>
+    <div id="prevHorariaAviso"></div>
+    <div id="prevHorariaCorpo" class="mut carregando" aria-live="polite">Carregando…</div>
+    <div id="prevComparativo"></div>
+    <p class="mut" style="margin:10px 0 0;font-size:.8rem">Previsão de modelo numérico (Open-Meteo), não é medição nem aviso oficial. Para alertas, use a previsão oficial do INMET acima.</p>
+  </section>
+
   <section class="card" id="tempestadeCard" data-aba="previsao">
     <div class="card-head"><h2>⚡ Monitoramento de Raios, Descargas Atmosféricas e Tempestade Severa (CAPE)</h2></div>
     <p class="card-sub">Energia Potencial Convectiva Disponível (CAPE), Índice de Instabilidade (Lifted Index) e descargas elétricas em tempo real (GOES-19 GLM / Blitzortung)</p>
@@ -460,6 +486,7 @@
 <script src="js/painel-vento.js"></script>
 <script src="js/painel-mapa.js"></script>
 <script src="js/painel-clima.js"></script>
+<script src="js/previsao-horaria.js"></script>
 <script src="js/sync-nuvem.js"></script>
 <script src="js/painel.js"></script>
 <script src="js/painel-abas.js"></script>
