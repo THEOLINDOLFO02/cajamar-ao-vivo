@@ -988,3 +988,10 @@ body.pagina-extremos main {
 #prevComparativo{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
 #prevComparativo h3{margin:0 0 8px;font-size:1.02rem}
 .ph-resumo{margin:12px 0 0;padding:12px 14px;background:var(--bg);border-left:3px solid var(--laranja);border-radius:0 var(--r-sm) var(--r-sm) 0;line-height:1.5}
+
+/* câmeras ao vivo */
+.cameras-grade{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.camera h3{font-size:.95rem;margin:0 0 8px}
+.camera-quadro{aspect-ratio:16/9;background:#000;border-radius:var(--r);overflow:hidden;margin-bottom:8px}
+.camera-quadro[hidden]{display:none}
+.camera-quadro iframe{width:100%;height:100%;border:0}

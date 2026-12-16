@@ -50,6 +50,7 @@
     <a href="#chuva" data-aba="chuva">Chuva e encostas</a>
     <a href="#previsao" data-aba="previsao">Previsão</a>
     <a href="#mapaCard" data-aba="mapa">Mapa e satélite</a>
+    <a href="#cameras" data-aba="cameras">Câmeras</a>
     <a href="#ventoCard" data-aba="ventos">Ventos</a>
     <a href="#fogoCard" data-aba="fogo">Fogo</a>
     <a href="#ar-sec" data-aba="ar">Ar e UV</a>
@@ -151,6 +152,36 @@
       </div>
       <p class="mut" style="margin:6px 0 0;font-size:.78rem">Referência técnica: adaptado de Pinheiro et al. (2005) e AlertaRio (2013), calibrados para o Rio de Janeiro e NÃO homologados para Cajamar. Sem as três janelas com dado completo não há classificação. Contexto: encostas e taludes de Cajamar (Jordanésia, Polvilho, Ponunduva, Centro e Vila Nova).</p>
     </details>
+  </section>
+
+  <section class="card" id="cameras" data-aba="cameras"><h2>📷 Câmeras ao vivo</h2>
+    <p class="card-sub">Imagens do portal <a href="https://destaqueregional.com.br/category/aovivo/" target="_blank" rel="noopener">Destaque Regional</a>. Servem para conferência visual; não substituem as medições do CEMADEN nem os avisos do INMET.</p>
+    <div class="cameras-grade">
+      <article class="camera">
+        <h3>Av. Tenente Marques</h3>
+        <div class="camera-quadro" id="cam-tenentemarques" hidden></div>
+        <div class="barra-acoes">
+          <button type="button" class="btn small primary" data-src="https://srt01.logicahost.com.br/tenentemarques/embed.html" data-quadro="cam-tenentemarques" data-nome="Av. Tenente Marques" aria-expanded="false">▶ Assistir</button>
+          <a class="btn small" href="https://destaqueregional.com.br/ao-vivo-avenida-tenente-marques-em-cajamar-4k-1/" target="_blank" rel="noopener">Abrir na fonte</a>
+        </div>
+      </article>
+      <article class="camera">
+        <h3>Jordanésia (Anhanguera / Edgard M. Zambotto)</h3>
+        <div class="camera-quadro" id="cam-jordanesia" hidden></div>
+        <div class="barra-acoes">
+          <button type="button" class="btn small primary" data-src="https://srt01.logicahost.com.br/jordanesia/embed.html" data-quadro="cam-jordanesia" data-nome="Jordanésia (Anhanguera / Edgard M. Zambotto)" aria-expanded="false">▶ Assistir</button>
+          <a class="btn small" href="https://destaqueregional.com.br/ao-vivo-jordanesia-cajamar-sp-anhanguera-edgard-m-zambotto-2/" target="_blank" rel="noopener">Abrir na fonte</a>
+        </div>
+      </article>
+      <article class="camera">
+        <h3>Rodovia Anhanguera, km 36</h3>
+        <div class="camera-quadro" id="cam-anhanguera" hidden></div>
+        <div class="barra-acoes">
+          <button type="button" class="btn small primary" data-src="https://srt01.logicahost.com.br/anhanguera/embed.html" data-quadro="cam-anhanguera" data-nome="Rodovia Anhanguera, km 36" aria-expanded="false">▶ Assistir</button>
+          <a class="btn small" href="https://destaqueregional.com.br/transito-ao-vivo-rodovia-anhanguera-km-36-cajamar-3/" target="_blank" rel="noopener">Abrir na fonte</a>
+        </div>
+      </article>
+    </div>
   </section>
 
   <section class="card" id="mapaCard" data-aba="mapa">
@@ -488,6 +519,7 @@
 <script src="js/painel-clima.js"></script>
 <script src="js/previsao-horaria.js"></script>
 <script src="js/sync-nuvem.js"></script>
+<script src="js/cameras.js"></script>
 <script src="js/painel.js"></script>
 <script src="js/painel-abas.js"></script>
 <script>

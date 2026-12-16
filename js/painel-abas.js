@@ -26,6 +26,7 @@
       if (on && opc && opc.rolarAba && a.scrollIntoView) { try { a.scrollIntoView({ inline: "center", block: "nearest" }); } catch (e) {} }
     });
     guardar(nome);
+    d.dispatchEvent(new CustomEvent("abapainel", { detail: nome }));
     // o mapa (Leaflet) precisa recalcular o tamanho quando sai de uma aba escondida
     if (nome === "mapa" || nome === "fogo" || nome === "ventos") {
       setTimeout(function () {

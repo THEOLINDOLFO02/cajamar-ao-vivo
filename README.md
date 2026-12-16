@@ -46,6 +46,8 @@ npx serve .
 | [CEMADEN](https://www.cemaden.gov.br/) (pluviômetros) | chuva observada em Cajamar e região (1 h a 72 h) | coletado por um robô do GitHub Actions (agendado a cada 10 min, mas na prática roda a cada 2–5 h), porque o navegador não consegue ler o CEMADEN direto |
 | [Open-Meteo Previous Runs](https://open-meteo.com/en/docs/previous-runs-api) | previsão feita 1 dia antes, para a página de comparação | |
 
+A aba **Câmeras** do painel incorpora três câmeras do [Destaque Regional](https://destaqueregional.com.br/category/aovivo/) (Av. Tenente Marques, Jordanésia e Anhanguera km 36). O vídeo só carrega ao clicar e para ao trocar de aba. Autorização de uso: ainda não pedida.
+
 SAISP e Chuva Online (IAG/USP) não têm API de dados: ficam como links.
 
 ## Créditos dos repositórios de referência

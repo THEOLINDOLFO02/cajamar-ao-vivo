@@ -10,3 +10,7 @@ _site/
 
 # estado do robô de alertas (vive no cache do GitHub Actions, não no repositório)
 data/alertas-estado.json
+
+.codegraph/
+.mcp.json
+cameras-ao-vivo/
