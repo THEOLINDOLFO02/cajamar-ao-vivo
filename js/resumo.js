@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   var $ = function (i) { return document.getElementById(i); };
-  var avisos = null, agora = null, ar = null;
+  var avisos = null, agora = null, ar = null, observado = null;
 
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }
   function hm(ts) { return new Date(ts).toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" }); }
@@ -67,6 +67,12 @@
         if (typeof agora.temp === "number") linhas.push(["temp", Math.round(agora.temp) + "°", "Temperatura", false]);
         if (typeof agora.chuva === "number") linhas.push(["chuva", String(agora.chuva).replace(".", ","), agora.intervaloMin ? "mm nos últimos " + agora.intervaloMin + " min (modelo)" : "mm (intervalo não informado)", false]);
         if (typeof agora.vento === "number") linhas.push(["vento", String(Math.round(agora.vento)), "km/h de vento", false]);
+        // Chuva MEDIDA (pluviômetros do CEMADEN em Cajamar), separada da estimativa do modelo
+        if (observado && !observado.antigo && typeof observado.h1 === "number") {
+          linhas.push(["medido", String(observado.h1).replace(".", ","), "mm em 1 h medidos (CEMADEN, " + observado.est1 + ")", observado.h1 >= 10]);
+        } else if (observado && observado.estacoes === 0) {
+          linhas.push(["medido", "—", "sem pluviômetro de Cajamar com leitura recente", false]);
+        }
         linhas.forEach(function (l) {
           var d = el("div", "metrica" + (l[3] ? " forte" : "") + (l[0] === "temp" ? " destaque" : ""));
           d.appendChild(el("b", "", l[1])); d.appendChild(el("span", "", l[2]));
@@ -100,6 +106,7 @@
   document.addEventListener("cajamar:avisos", function (e) { avisos = e.detail; render(); });
   document.addEventListener("cajamar:agora", function (e) { agora = e.detail; render(); });
   document.addEventListener("cajamar:ar", function (e) { ar = e.detail; render(); });
+  document.addEventListener("cajamar:observado", function (e) { observado = e.detail; render(); });
   document.addEventListener("cajamar:fontes", render);
   setInterval(render, 60000);
   render();

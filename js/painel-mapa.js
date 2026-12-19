@@ -365,7 +365,7 @@
       if (m) m.textContent = "Satélite GOES-East (GOES-16 / GOES-19) GeoColor ativo — cobertura de nuvens sobre Cajamar e Sudeste (NASA GIBS / NOAA).";
     } else if (modo === "goes_ir") {
       if (camadaGoesIr) camadaGoesIr.addTo(map);
-      if (m) m.textContent = "Satélite GOES-East Banda 13 Infravermelho Limpo (10,3 µm) ativo — destaca topo frio de nuvens de tempestade dia e noite.";
+      if (m) m.textContent = "Satélite GOES-East Banda 13 (infravermelho, 10,3 µm) ativo. Mostra a TEMPERATURA DO TOPO da nuvem, não a chuva: cirros e bigornas são frios e podem não chover (virga), e a chuva de nuvens baixas (garoa, chuva orográfica na serra) quase não aparece fria. Confirme no radar e nos pluviômetros antes de concluir. A imagem da NASA GIBS pode ter atraso de 30 min ou mais.";
     } else if (modo === "fogo_sat") {
       if (camadaTermicaNasa) camadaTermicaNasa.addTo(map);
       if (layerFogo && !map.hasLayer(layerFogo)) layerFogo.addTo(map);

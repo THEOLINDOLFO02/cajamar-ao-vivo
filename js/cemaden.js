@@ -66,6 +66,14 @@
 
       // Maior acumulado de 72 h entre as estações recentes. Só informa o valor: não há limites municipais
       // definidos para classificar risco, então nada é rotulado como "normal", "atenção" ou "alerta".
+      // Resumo do que foi MEDIDO em Cajamar, para o topo do painel e o texto de compartilhamento.
+      var obs = { antigo: !!r.antigo, coletadoEm: j.coletadoEm, estacoes: cajVivas.length, h1: null, est1: null, h24: null, est24: null };
+      cajVivas.forEach(function (e) {
+        if (e.acc.h1 !== null && (obs.h1 === null || e.acc.h1 > obs.h1)) { obs.h1 = e.acc.h1; obs.est1 = e.nome; }
+        if (e.acc.h24 !== null && (obs.h24 === null || e.acc.h24 > obs.h24)) { obs.h24 = e.acc.h24; obs.est24 = e.nome; }
+      });
+      if (typeof document !== "undefined" && typeof CustomEvent !== "undefined") document.dispatchEvent(new CustomEvent("cajamar:observado", { detail: obs }));
+
       var max72 = null, estMax72 = null;
       vivas.forEach(function (e) {
         if (e.acc.h72 !== null && (max72 === null || e.acc.h72 > max72)) { max72 = e.acc.h72; estMax72 = e; }

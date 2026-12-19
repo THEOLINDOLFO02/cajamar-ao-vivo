@@ -669,6 +669,33 @@ async function rotaCatavento(request, env, cors) {
   } finally { clearTimeout(t); }
 }
 
+// ---- Autorização das rotas que GRAVAM ou ENVIAM (/sync, POST /config-alertas, /alerta-telegram) ----
+// CORS só protege o navegador: qualquer pessoa consegue mandar POST com curl. Por isso as rotas de escrita exigem o
+// código da equipe (secret SYNC_SECRET) no cabeçalho X-Equipe-Chave (ou ?sala=). Sem o secret configurado, elas recusam.
+export function segredoEquipe(env) {
+  const s = env && typeof env.SYNC_SECRET === "string" ? env.SYNC_SECRET.trim() : "";
+  return s.length >= 12 ? s : "";
+}
+
+export function iguaisTempoConstante(a, b) {
+  const x = String(a || ""), y = String(b || "");
+  let dif = x.length ^ y.length;
+  for (let i = 0; i < Math.max(x.length, y.length); i++) dif |= (x.charCodeAt(i) || 0) ^ (y.charCodeAt(i) || 0);
+  return dif === 0 && x.length > 0;
+}
+
+export function escritaAutorizada(request, env) {
+  const segredo = segredoEquipe(env);
+  if (!segredo) return false;
+  const url = new URL(request.url);
+  const informado = (request.headers.get("X-Equipe-Chave") || url.searchParams.get("sala") || "").trim();
+  return iguaisTempoConstante(informado, segredo);
+}
+
+function negarEscrita(json) {
+  return new Response(JSON.stringify({ erro: "Não autorizado: informe o código da equipe (X-Equipe-Chave). O Worker precisa do secret SYNC_SECRET com 12+ caracteres." }), { status: 401, headers: json });
+}
+
 // ---- 2.6 Sincronização em Nuvem entre Celulares e Computadores da Equipe (/sync) ----
 // Armazena o estado operacional (ocorrências, observações, cotas do rio e resumo das estações) em Cloudflare KV
 // (binding CAJAMAR_SYNC) ou em memória de borda (fallback imediato se o KV ainda não estiver vinculado).
@@ -739,7 +766,11 @@ async function rotaSync(request, env, cors) {
   if (!chaveSalaValida(sala)) {
     return new Response(JSON.stringify({ erro: "Informe um código da equipe válido (4 a 64 letras/números)." }), { status: 400, headers: json });
   }
-  if (env && env.SYNC_SECRET && sala !== env.SYNC_SECRET) {
+  // Sem SYNC_SECRET configurado, qualquer código de 4 letras abriria uma "sala": recusa em vez de aceitar qualquer um.
+  if (!segredoEquipe(env)) {
+    return new Response(JSON.stringify({ erro: "Sincronização desativada: configure o secret SYNC_SECRET no Worker." }), { status: 503, headers: json });
+  }
+  if (!iguaisTempoConstante(sala, segredoEquipe(env))) {
     return new Response(JSON.stringify({ erro: "Código da equipe não autorizado neste servidor." }), { status: 403, headers: json });
   }
   if (request.method === "GET") {
@@ -843,8 +874,11 @@ async function rotaConfigAlertas(request, env, cors) {
     return new Response(JSON.stringify({ ok: true, config: configPublicaAlertas(atual, env) }), { status: 200, headers: json });
   }
   if (request.method === "POST") {
+    if (!escritaAutorizada(request, env)) return negarEscrita(json);
     try {
       const body = await request.json();
+      // O token do robô fica só no secret TELEGRAM_BOT_TOKEN do Worker: nunca é gravado a partir do navegador.
+      if (body && typeof body === "object") delete body.botToken;
       const anterior = await lerConfigAlertasInterna(env);
       if (body && body.marcarEnvio) {
         anterior.ultimoBoletimEm = body.ultimoBoletimEm || new Date().toISOString();
@@ -964,6 +998,7 @@ async function rotaTelegram(request, env, cors) {
   if (request.method !== "POST") {
     return new Response(JSON.stringify({ erro: "Use POST para enviar alerta ao Telegram." }), { status: 405, headers: json });
   }
+  if (!escritaAutorizada(request, env)) return negarEscrita(json);
   try {
     const body = await request.json();
     const botToken = (body.botToken || (env && env.TELEGRAM_BOT_TOKEN) || "").trim();
@@ -984,8 +1019,7 @@ async function rotaTelegram(request, env, cors) {
     }
     try {
       const cfgAt = await lerConfigAlertasInterna(env);
-      if (body.botToken) cfgAt.botToken = String(body.botToken).trim();
-      if (body.chatId) cfgAt.chatId = String(body.chatId).trim();
+      // Token e chat enviados no corpo servem só para ESTE envio: não ficam gravados no Worker.
       if (body.marcarPeriodico !== false) cfgAt.ultimoBoletimEm = new Date().toISOString();
       await gravarConfigAlertasInterna(env, cfgAt);
     } catch (e) { /* segue */ }
@@ -996,6 +1030,15 @@ async function rotaTelegram(request, env, cors) {
 }
 
 export default {
+  // Cron do wrangler.toml (*/15). Sem este handler, cada execução agendada terminava em erro no Cloudflare.
+  // Sem TELEGRAM_BOT_TOKEN/TELEGRAM_CHAT_ID configurados, apenas devolve "sem_credenciais" e não envia nada.
+  async scheduled(evento, env = {}, ctx) {
+    const tarefa = executarBoletimPeriodicoWorker(env, evento && evento.scheduledTime ? evento.scheduledTime : Date.now())
+      .catch((e) => ({ enviado: false, motivo: "erro_" + String(e && e.message ? e.message : e).slice(0, 80) }));
+    if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(tarefa);
+    return tarefa;
+  },
+
   async fetch(request, env = {}) {
     const origem = request.headers.get("Origin");
     const cors = { "Vary": "Origin" };

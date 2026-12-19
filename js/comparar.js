@@ -361,7 +361,7 @@
       var urlPrevRuns = "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=" + LAT + "&longitude=" + LON +
         "&hourly=precipitation_previous_day1&start_date=" + dIni + "&end_date=" + dFim + "&timezone=America%2FSao_Paulo";
       var urlModelos = "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=" + LAT + "&longitude=" + LON +
-        "&start_date=" + dIni + "&end_date=" + dFim + "&daily=precipitation_sum&models=best_match,ecmwf_ifs04,gfs_seamless&timezone=America%2FSao_Paulo";
+        "&start_date=" + dIni + "&end_date=" + dFim + "&daily=precipitation_sum&models=best_match,ecmwf_ifs025,gfs_seamless&timezone=America%2FSao_Paulo";
 
       var resRuns = await buscarJsonTimeout(urlPrevRuns, 20000);
       if (!resRuns.hourly || !Array.isArray(resRuns.hourly.time)) throw new Error("formato inesperado da API Previous Runs");
@@ -381,7 +381,7 @@
       try {
         var resMod = await buscarJsonTimeout(urlModelos, 12000);
         if (resMod && resMod.daily && Array.isArray(resMod.daily.time)) {
-          var arrEc = resMod.daily.precipitation_sum_ecmwf_ifs04 || []; // sem substituir por outro modelo: coluna ECMWF só traz ECMWF
+          var arrEc = resMod.daily.precipitation_sum_ecmwf_ifs025 || []; // sem substituir por outro modelo: coluna ECMWF só traz ECMWF
           var arrGfs = resMod.daily.precipitation_sum_gfs_seamless || [];
           resMod.daily.time.forEach(function (d, i) {
             if (typeof arrEc[i] === "number") modEcmwf[d] = arrEc[i];
