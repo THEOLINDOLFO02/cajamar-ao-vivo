@@ -70,6 +70,9 @@
         // Chuva MEDIDA (pluviômetros do CEMADEN em Cajamar), separada da estimativa do modelo
         if (observado && !observado.antigo && typeof observado.h1 === "number") {
           linhas.push(["medido", String(observado.h1).replace(".", ","), "mm em 1 h medidos (CEMADEN, " + observado.est1 + ")", observado.h1 >= 10]);
+        } else if (observado && !observado.antigo && typeof observado.h24 === "number") {
+          // Muitas estações não informam o acumulado de 1 h: mostra o de 24 h em vez de esconder a medição.
+          linhas.push(["medido", String(observado.h24).replace(".", ","), "mm em 24 h medidos (CEMADEN, " + observado.est24 + ")", observado.h24 >= 50]);
         } else if (observado && observado.estacoes === 0) {
           linhas.push(["medido", "—", "sem pluviômetro de Cajamar com leitura recente", false]);
         }
