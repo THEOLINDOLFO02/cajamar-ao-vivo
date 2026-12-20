@@ -1,6 +1,8 @@
 name = "cajamar-cemaden"
 main = "worker/cemaden-proxy.js"
 compatibility_date = "2025-01-01"
+# Worker Previews (branches que não são a main): sem configurações próprias; segredos e KV não são herdados da produção.
+previews = { }
 
 [assets]
 directory = "."

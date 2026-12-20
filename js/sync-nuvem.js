@@ -261,6 +261,14 @@
     };
   }
 
+  // Rotas do Worker que gravam ou enviam exigem o código da equipe (o mesmo do campo "Código da equipe").
+  function cabecalhosEquipe(cfgAtual) {
+    var h = { "Content-Type": "application/json" };
+    var c = cfgAtual || lerConfig();
+    if (c && c.sala) h["X-Equipe-Chave"] = c.sala;
+    return h;
+  }
+
   async function enviarAlertaTelegram(textoMensagem) {
     var cfg = lerConfig();
     var texto = String(textoMensagem || "").trim();
@@ -286,7 +294,7 @@
     // Caso contrário, envia pelo Cloudflare Worker (/alerta-telegram) que usa os Secrets do servidor
     var rW = await fetch(cfg.urlWorker + "/alerta-telegram", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: cabecalhosEquipe(cfg),
       body: JSON.stringify({
         botToken: cfg.tgBotToken || undefined,
         chatId: cfg.tgChatId || undefined,
@@ -576,7 +584,7 @@
       try {
         await fetch(urlWorker + "/config-alertas", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: cabecalhosEquipe(),
           body: JSON.stringify({ marcarEnvio: true, ultimoBoletimEm: isoEnvio })
         });
       } catch (e) {}
@@ -591,12 +599,11 @@
         try {
           var r = await fetch(nova.urlWorker + "/config-alertas", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: cabecalhosEquipe(nova),
             body: JSON.stringify({
               intervaloMinutos: nova.tgIntervaloMin,
               horariosFixos: nova.tgHorariosFixos,
               chatId: nova.tgChatId || undefined,
-              botToken: nova.tgBotToken || undefined,
               ultimoBoletimEm: new Date(lerUltimoEnvioMs() || Date.now()).toISOString()
             })
           });

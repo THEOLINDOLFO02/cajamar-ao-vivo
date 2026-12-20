@@ -146,18 +146,20 @@ test("Worker responde OPTIONS, GET, HEAD, rejeita POST (405) e trata falha da fo
   assert.equal(await resHead.text(), "");
 });
 
+const ENV_SYNC = { SYNC_SECRET: "equipe199-cajamar" };
+
 test("2.6 Worker /sync: sincroniza e mescla ocorrências e observações entre dispositivos da equipe", async () => {
   const pacotePC = {
     dispositivo: "PC-Base",
     ocorrencias: [{ id: "oc1", tipo: "Incêndios", subtipo: "Vegetação", local: "Jordanésia", status: "aberta", quando: "2026-11-16T10:00:00Z", atualizadoEm: "2026-11-16T10:00:00Z" }],
     observacoes: [{ id: "ob1", local: "Polvilho", quando: "2026-11-16T09:00" }]
   };
-  const reqPost1 = new Request("https://proxy.exemplo/sync?sala=equipe199", {
+  const reqPost1 = new Request("https://proxy.exemplo/sync?sala=equipe199-cajamar", {
     method: "POST",
     headers: { Origin: "https://theolindolfo02.github.io", "Content-Type": "application/json" },
     body: JSON.stringify(pacotePC)
   });
-  const res1 = await worker.fetch(reqPost1);
+  const res1 = await worker.fetch(reqPost1, ENV_SYNC);
   assert.equal(res1.status, 200);
   const j1 = await res1.json();
   assert.equal(j1.ok, true);
@@ -171,12 +173,12 @@ test("2.6 Worker /sync: sincroniza e mescla ocorrências e observações entre d
       { id: "oc2", tipo: "Ocorrências com Árvores", subtipo: "Poda", local: "Ponunduva", status: "aberta", quando: "2026-11-16T11:00:00Z", atualizadoEm: "2026-11-16T11:00:00Z" }
     ]
   };
-  const reqPost2 = new Request("https://proxy.exemplo/sync?sala=equipe199", {
+  const reqPost2 = new Request("https://proxy.exemplo/sync?sala=equipe199-cajamar", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(pacoteViatura)
   });
-  const res2 = await worker.fetch(reqPost2);
+  const res2 = await worker.fetch(reqPost2, ENV_SYNC);
   const j2 = await res2.json();
   assert.equal(j2.dados.ocorrencias.length, 2);
   const oc1Atualizada = j2.dados.ocorrencias.find((x) => x.id === "oc1");

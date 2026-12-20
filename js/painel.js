@@ -49,12 +49,17 @@
     if (atualizando) return;
     atualizando = true;
     $("reload").disabled = true; $("reload").classList.add("girando"); $("reloadTxt").textContent = "Atualizando…";
-    Promise.all([P.clima.carregarClima(), P.clima.carregarAlertas(), P.clima.carregarPrevisaoInmet(), Cemaden.carregar(), P.fogo.carregar(), P.vento ? P.vento.carregar() : Promise.resolve(), P.mapa.carregarRadar(), Ar.carregar(), Modelos.carregar(), Clim.carregar(), Municipio.carregar()].map(function (p) { return p.then(P.desenharFontes); })).then(function () { atualizando = false; $("reload").disabled = false; $("reload").classList.remove("girando"); $("reloadTxt").textContent = "Atualizar agora"; P.desenharFontes(); });
+    Promise.all([P.clima.carregarClima(), P.clima.carregarAlertas(), P.clima.carregarPrevisaoInmet(), Cemaden.carregar(), P.fogo.carregar(), P.vento ? P.vento.carregar() : Promise.resolve(), P.mapa.carregarRadar(), Ar.carregar(), Modelos.carregar(), (window.SuporteChuva ? SuporteChuva.carregar() : Promise.resolve()), Clim.carregar(), Municipio.carregar()].map(function (p) { return p.then(P.desenharFontes); })).then(function () { atualizando = false; $("reload").disabled = false; $("reload").classList.remove("girando"); $("reloadTxt").textContent = "Atualizar agora"; P.desenharFontes(); });
     P.desenharFontes();
   }
   var atualizando = false;
 
   // ---------- Compartilhar a situação (abre o WhatsApp; quem clica revisa e envia) ----------
+  // Guardados para o texto de compartilhamento: separar o que foi MEDIDO do que é PREVISÃO de modelo.
+  var ultimoObservado = null, ultimoSuporte = null;
+  document.addEventListener("cajamar:observado", function (e) { ultimoObservado = e.detail; });
+  document.addEventListener("cajamar:suporteChuva", function (e) { ultimoSuporte = e.detail; });
+
   if ($("btnCompartilhar")) {
     $("btnCompartilhar").onclick = function () {
       var t = $("heroTitulo") ? $("heroTitulo").textContent.trim() : "";
@@ -64,6 +69,14 @@
       var linhas = ["*Cajamar ao Vivo* — " + hora, t];
       if (s) linhas.push(s);
       if (m.length) linhas.push(m.join(" · "));
+      if (ultimoObservado && !ultimoObservado.antigo) {
+        linhas.push("*Medido (CEMADEN, Cajamar):* " + (typeof ultimoObservado.h1 === "number" ? "1 h " + String(ultimoObservado.h1).replace(".", ",") + " mm" : "1 h sem dado") +
+          (typeof ultimoObservado.h24 === "number" ? " · 24 h " + String(ultimoObservado.h24).replace(".", ",") + " mm" : "") +
+          " · coleta " + new Date(ultimoObservado.coletadoEm).toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" }));
+      } else {
+        linhas.push("*Medido (CEMADEN):* sem leitura recente confirmada.");
+      }
+      if (ultimoSuporte && ultimoSuporte.nivel !== "insuficiente") linhas.push("*Previsão de modelo (próx. 6 h):* " + ultimoSuporte.rotulo + ".");
       linhas.push("Dados auxiliares: confirme no INMET e no CEMADEN antes de decidir.", location.origin + location.pathname);
       window.open("https://wa.me/?text=" + encodeURIComponent(linhas.filter(Boolean).join("\n")), "_blank", "noopener");
     };

@@ -30,7 +30,7 @@
     },
     {
       id: "ADM-AEOLUS",
-      nome: "ADM-Aeolus (Atmospheric Dynamics Mission — ALADIN)",
+      nome: "ADM-Aeolus (ALADIN) — missão encerrada em 2023, só referência histórica",
       orgao: "ESA (Agência Espacial Europeia)",
       instrumento: "Lidar Doppler Ultravioleta (ALADIN 355 nm)",
       nivel: "Perfil vertical completo (superfície até 30 km / 250 hPa)",
@@ -38,7 +38,7 @@
     },
     {
       id: "QUIKSCAT",
-      nome: "QuikSCAT (Escaterômetro SeaWinds)",
+      nome: "QuikSCAT (SeaWinds) — fora de operação desde 2009, só referência histórica",
       orgao: "NASA / JPL",
       instrumento: "Radar Escaterômetro de Micro-ondas Banda Ku (13,4 GHz)",
       nivel: "Superfície (10 m sobre o oceano / costa)",
@@ -95,11 +95,11 @@
   ];
 
   var NIVEIS_PRESSAO = [
-    { id: "10m", rotulo: "Superfície (10 m) — Estações / ASCAT / QuikSCAT", velCol: "wind_speed_10m", dirCol: "wind_direction_10m", windyLev: "surface", satRef: "MetOp ASCAT / QuikSCAT / Estações" },
-    { id: "80m", rotulo: "80 m de altura — Camada Limite / Torres", velCol: "wind_speed_80m", dirCol: "wind_direction_80m", windyLev: "100m", satRef: "Perfil de Camada Limite (ECMWF/GFS)" },
-    { id: "850hPa", rotulo: "850 hPa (~1.500 m) — GOES / Meteosat Baixos Níveis", velCol: "wind_speed_850hPa", dirCol: "wind_direction_850hPa", windyLev: "850h", satRef: "GOES-19 DMVs / Meteosat AMVs (Nuvens Baixas)" },
-    { id: "500hPa", rotulo: "500 hPa (~5.500 m) — GOES / ADM-Aeolus Médio", velCol: "wind_speed_500hPa", dirCol: "wind_direction_500hPa", windyLev: "500h", satRef: "GOES-19 Vapor d'Água / ADM-Aeolus ALADIN" },
-    { id: "250hPa", rotulo: "250 hPa (~10.500 m) — Corrente de Jato / GOES Topo", velCol: "wind_speed_250hPa", dirCol: "wind_direction_250hPa", windyLev: "250h", satRef: "GOES-19 IR / ADM-Aeolus / Meteosat Topo" }
+    { id: "10m", rotulo: "Superfície (10 m) — previsão de modelo", velCol: "wind_speed_10m", dirCol: "wind_direction_10m", windyLev: "surface", satRef: "Modelo Open-Meteo (não é medição; compare com as estações)" },
+    { id: "80m", rotulo: "80 m de altura — previsão de modelo", velCol: "wind_speed_80m", dirCol: "wind_direction_80m", windyLev: "100m", satRef: "Modelo Open-Meteo (camada limite)" },
+    { id: "850hPa", rotulo: "850 hPa (~1.500 m) — previsão de modelo", velCol: "wind_speed_850hPa", dirCol: "wind_direction_850hPa", windyLev: "850h", satRef: "Modelo Open-Meteo (transporte de umidade em baixos níveis)" },
+    { id: "500hPa", rotulo: "500 hPa (~5.500 m) — previsão de modelo", velCol: "wind_speed_500hPa", dirCol: "wind_direction_500hPa", windyLev: "500h", satRef: "Modelo Open-Meteo (deslocamento dos sistemas)" },
+    { id: "250hPa", rotulo: "250 hPa (~10.500 m) — previsão de modelo", velCol: "wind_speed_250hPa", dirCol: "wind_direction_250hPa", windyLev: "250h", satRef: "Modelo Open-Meteo (corrente de jato; vento alto não indica chuva no solo)" }
   ];
 
   function rosaDosVentos(graus) {
