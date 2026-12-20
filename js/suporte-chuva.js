@@ -28,6 +28,7 @@
 
   function ok(v) { return typeof v === "number" && isFinite(v); }
   function r1(v) { return v === null ? null : Math.round(v * 10) / 10; }
+  function br(v) { return String(v).replace(".", ","); } // número no formato brasileiro (vírgula decimal)
 
   function serie(h, nome, ini, n) {
     var a = h && Array.isArray(h[nome]) ? h[nome] : [];
@@ -77,26 +78,26 @@
     if (faltando.length >= 2) return { nivel: "insuficiente", rotulo: "Dados insuficientes", motivos: [], alertasLeitura: [], faltando: faltando, janela: j };
 
     if (j.tpwMax !== null) {
-      if (j.tpwMax >= LIM.tpwAlto) { pontos += 2; motivos.push("Muita água na coluna (" + j.tpwMax + " mm de água precipitável)."); }
-      else if (j.tpwMax >= LIM.tpwMedio) { pontos += 1; motivos.push("Água na coluna moderada (" + j.tpwMax + " mm)."); }
-      else if (j.tpwMax < LIM.tpwSeco) { pontos -= 1; motivos.push("Coluna seca (" + j.tpwMax + " mm de água precipitável)."); }
+      if (j.tpwMax >= LIM.tpwAlto) { pontos += 2; motivos.push("Muita água na coluna (" + br(j.tpwMax) + " mm de água precipitável)."); }
+      else if (j.tpwMax >= LIM.tpwMedio) { pontos += 1; motivos.push("Água na coluna moderada (" + br(j.tpwMax) + " mm)."); }
+      else if (j.tpwMax < LIM.tpwSeco) { pontos -= 1; motivos.push("Coluna seca (" + br(j.tpwMax) + " mm de água precipitável)."); }
     }
     if (j.rhMedio !== null) {
-      if (j.rhMedio >= LIM.rhMedioUmido) { pontos += 2; motivos.push("Níveis médios úmidos (" + j.rhMedio + "% em 700–500 hPa)."); }
+      if (j.rhMedio >= LIM.rhMedioUmido) { pontos += 2; motivos.push("Níveis médios úmidos (" + br(j.rhMedio) + "% em 700–500 hPa)."); }
       else if (j.rhMedio >= LIM.rhMedioOk) { pontos += 1; }
-      else if (j.rhMedio < LIM.rhMedioSeco) { pontos -= 1; motivos.push("Níveis médios secos (" + j.rhMedio + "%): a chuva tende a evaporar antes de chegar ao chão."); }
+      else if (j.rhMedio < LIM.rhMedioSeco) { pontos -= 1; motivos.push("Níveis médios secos (" + br(j.rhMedio) + "%): a chuva tende a evaporar antes de chegar ao chão."); }
     }
-    if (j.chuvaModelo !== null && j.chuvaModelo >= LIM.chuvaModelo) { pontos += 1; motivos.push("O modelo prevê " + j.chuvaModelo + " mm na janela."); }
+    if (j.chuvaModelo !== null && j.chuvaModelo >= LIM.chuvaModelo) { pontos += 1; motivos.push("O modelo prevê " + br(j.chuvaModelo) + " mm na janela."); }
     if (j.capeMax !== null && j.capeMax >= LIM.capeConv) {
-      if (j.cinMin !== null && j.cinMin >= LIM.cinTampa) motivos.push("Energia para temporal (CAPE " + j.capeMax + " J/kg), mas com tampa forte (CIN " + j.cinMin + " J/kg): precisa de gatilho.");
-      else { pontos += 1; motivos.push("Energia para pancadas fortes (CAPE " + j.capeMax + " J/kg) sem tampa relevante."); }
+      if (j.cinMin !== null && j.cinMin >= LIM.cinTampa) motivos.push("Energia para temporal (CAPE " + br(j.capeMax) + " J/kg), mas com tampa forte (CIN " + br(j.cinMin) + " J/kg): precisa de gatilho.");
+      else { pontos += 1; motivos.push("Energia para pancadas fortes (CAPE " + br(j.capeMax) + " J/kg) sem tampa relevante."); }
     }
 
     // Leituras que evitam engano no satélite e no radar
     var fluxoLeste = j.dir850 !== null && j.dir850 >= 70 && j.dir850 <= 200;
     if (j.rh850 !== null && j.rh850 >= LIM.rh850Umido && fluxoLeste && j.vento850 !== null && j.vento850 >= LIM.vento850Min) {
       pontos += 1;
-      leitura.push("Ar úmido de leste/sudeste em 850 hPa (" + j.rh850 + "%, " + j.vento850 + " km/h de " + j.dir850 + "°): favorece garoa e chuva persistente na serra (Jordanésia, Polvilho, cabeceiras do Juqueri) que o infravermelho quase não mostra.");
+      leitura.push("Ar úmido de leste/sudeste em 850 hPa (" + br(j.rh850) + "%, " + br(j.vento850) + " km/h de " + j.dir850 + "°): favorece garoa e chuva persistente na serra (Jordanésia, Polvilho, cabeceiras do Juqueri) que o infravermelho quase não mostra.");
     }
     if (j.nuvemAlta !== null && j.nuvemAlta >= LIM.nuvemAlta && j.nuvemBaixa !== null && j.nuvemBaixa < LIM.nuvemBaixaPouca && j.rhMedio !== null && j.rhMedio < LIM.rhMedioOk) {
       leitura.push("Nuvem alta com ar seco por baixo: o satélite pode mostrar topo frio e céu carregado sem chuva no solo (cirros ou virga).");
